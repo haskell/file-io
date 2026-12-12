@@ -3,6 +3,7 @@
 ## 0.2.1 -- 2025-01-30
 
 * Windows: fix double-close of HANDLEs from toHandle wrt [#54](https://github.com/haskell/file-io/pull/54)
+* Windows: share write access in ReadMode, like base, wrt [#55](https://github.com/haskell/file-io/pull/55)
 
 ## 0.2.0 -- 2025-01-30
 
