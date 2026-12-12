@@ -102,7 +102,7 @@ openFile fp' iomode = (`ioeSetWsPath` fp') `modifyIOError` do
     ReadWriteMode -> Win32.oPEN_ALWAYS
 
   shareMode = case iomode of
-    ReadMode      -> Win32.fILE_SHARE_READ
+    ReadMode      -> readShareMode
     WriteMode     -> writeShareMode
     AppendMode    -> writeShareMode
     ReadWriteMode -> maxShareMode
@@ -117,6 +117,19 @@ writeShareMode :: Win32.ShareMode
 writeShareMode =
   Win32.fILE_SHARE_DELETE .|.
   Win32.fILE_SHARE_READ
+
+-- | The share mode for 'ReadMode'. Other handles can read and write the
+-- file, as with @openFile@ from @base@: in 'ReadMode', its POSIX
+-- I/O manager also uses @FILE_SHARE_READ | FILE_SHARE_WRITE@.
+--
+-- Inside one process, the RTS file lock still allows either many readers
+-- or one writer (see 'toHandle'). Other processes are not limited, as on
+-- POSIX. With only 'Win32.fILE_SHARE_READ', a 'ReadMode' open failed while
+-- another process had the file open for writing.
+readShareMode :: Win32.ShareMode
+readShareMode =
+  Win32.fILE_SHARE_READ .|.
+  Win32.fILE_SHARE_WRITE
 
 -- | Open an existing file and return the 'Handle'.
 openExistingFile :: WindowsPath -> IOMode -> IO Handle
@@ -154,7 +167,7 @@ openExistingFile fp' iomode = (`ioeSetWsPath` fp') `modifyIOError` do
     ReadWriteMode -> Win32.oPEN_EXISTING
 
   shareMode = case iomode of
-    ReadMode      -> Win32.fILE_SHARE_READ
+    ReadMode      -> readShareMode
     WriteMode     -> writeShareMode
     AppendMode    -> writeShareMode
     ReadWriteMode -> maxShareMode
