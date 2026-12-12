@@ -323,10 +323,18 @@ noSuchFileMsg = "No such file or directory"
 -- The RTS file lock gives this error on all platforms. On Windows, the share
 -- modes let the second open through, so the RTS lock is what rejects it.
 fileLockedMsg :: String
+#if defined(__IO_MANAGER_WINIO__)
+fileLockedMsg = "The process cannot access the file because it is being used by another process."
+#else
 fileLockedMsg = "file is locked"
+#endif
 
 fileLockedType :: IOErrorType
+#if defined(__IO_MANAGER_WINIO__)
+fileLockedType = PermissionDenied
+#else
 fileLockedType = ResourceBusy
+#endif
 
 respectSetLocaleEncoding :: Assertion
 respectSetLocaleEncoding = do
