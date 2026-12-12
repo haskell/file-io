@@ -120,3 +120,4 @@ jobs:
         run: |
           cabal update
           cabal test
+
