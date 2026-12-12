@@ -1,5 +1,9 @@
 # Revision history for file-io
 
+## 0.2.1 -- 2025-01-30
+
+* Windows: fix double-close of HANDLEs from toHandle wrt [#54](https://github.com/haskell/file-io/pull/54)
+
 ## 0.2.0 -- 2025-01-30
 
 * Add ability to use `cloexec` in `openTempFile'` wrt [#44](https://github.com/haskell/file-io/issues/44)
