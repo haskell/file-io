@@ -1,6 +1,10 @@
 # Revision history for file-io
 
-## 0.2.1 -- 2025-01-30
+## 0.2.2 -- 2025-12-12
+
+* Fix WinIO never getting compiled wrt [#53](https://github.com/haskell/file-io/pull/53)
+
+## 0.2.1 -- 2026-12-12
 
 * Windows: fix double-close of HANDLEs from toHandle wrt [#54](https://github.com/haskell/file-io/pull/54)
 * Windows: share write access in ReadMode, like base, wrt [#55](https://github.com/haskell/file-io/pull/55)
